@@ -242,6 +242,13 @@
     font-size: 0.9375rem;
     color: var(--text-primary);
     transition: background-color var(--transition-fast);
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    text-decoration: none;
 }
 
 .dropdown-item:hover {
@@ -263,11 +270,151 @@
     color: var(--error);
 }
 
-.dropdown-divider {
-    border: none;
-    height: 1px;
-    background-color: var(--border);
-    margin: 0.25rem 0;
+/* ── Avatar Progress Ring ── */
+.profile-avatar-wrapper {
+    position: relative;
+    width: 38px;
+    height: 38px;
+}
+
+.avatar-progress-ring {
+    position: absolute;
+    inset: -4px;
+    width: calc(100% + 8px);
+    height: calc(100% + 8px);
+    transform: rotate(-90deg);
+    pointer-events: none;
+}
+
+.ring-track {
+    fill: none;
+    stroke: var(--border-light);
+    stroke-width: 2;
+}
+
+.ring-progress {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 119.38;
+    stroke-dashoffset: 119.38;
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.profile-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    background-color: var(--primary-light);
+    border: 2px solid var(--surface);
+    position: relative;
+    z-index: 1;
+    display: block;
+}
+
+/* Avatar initials (shown when no photo) */
+.avatar-initials {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    z-index: 1;
+}
+
+.verified-badge-mini {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 16px;
+    height: 16px;
+    background-color: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--surface);
+    z-index: 2;
+}
+
+.verified-badge-mini svg {
+    width: 10px;
+    height: 10px;
+}
+
+/* ── Dropdown User Info ── */
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.625rem);
+    right: 0;
+    min-width: 240px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    overflow: hidden;
+    z-index: 200;
+}
+
+.dropdown-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.dropdown-user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--background);
+}
+
+.dropdown-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--primary-light);
+    flex-shrink: 0;
+    border: 2px solid var(--border);
+}
+
+.dropdown-user-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.dropdown-user-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dropdown-user-email {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* Main Layout */
@@ -567,6 +714,81 @@
 .sidebar-section h3 {
     font-size: 1rem;
     margin-bottom: 1rem;
+}
+
+/* Profile Summary Card (Right Sidebar) */
+.profile-summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.profile-summary-header {
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    position: relative;
+}
+
+.summary-avatar-wrap {
+    position: absolute;
+    bottom: -30px;
+    left: 1.5rem;
+    width: 60px;
+    height: 60px;
+    padding: 3px;
+    background: var(--surface);
+    border-radius: 50%;
+}
+
+.summary-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--border);
+}
+
+.profile-summary-body {
+    padding: 40px 1.5rem 1.5rem;
+}
+
+.profile-summary-body h4 {
+    margin: 0 0 0.25rem;
+    font-size: 1.125rem;
+}
+
+.profile-summary-body .user-email {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+}
+
+.profile-completeness-mini {
+    margin-bottom: 1.25rem;
+}
+
+.completeness-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.completeness-bar {
+    height: 6px;
+    background: var(--border-light);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.completeness-fill {
+    height: 100%;
+    background: var(--success);
+    border-radius: 3px;
+    transition: width 0.5s ease;
 }
 
 .suggested-profiles {

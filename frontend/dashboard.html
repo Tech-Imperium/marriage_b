@@ -51,49 +51,71 @@
             </div>
         </div>
         <div class="navbar-right">
-            <button class="icon-btn notification-btn">
+            <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
                     <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
                 </svg>
-                <span class="notification-badge">3</span>
+                <span class="notification-badge" id="notifBadge" style="display:none;">0</span>
             </button>
-            <div class="profile-dropdown">
-                <button class="profile-btn" id="profileDropdownBtn">
+
+            <!-- Profile Dropdown -->
+            <div class="profile-dropdown" id="profileDropdownWrap">
+                <button class="profile-btn" id="profileDropdownBtn" title="My Account" aria-haspopup="true" aria-expanded="false">
                     <div class="profile-avatar-wrapper">
-                        <img src="static/images/default-avatar.jpg" alt="Profile" class="profile-avatar" id="userAvatar">
-                        <div class="profile-progress-mini" id="profileProgressMini">
-                            <svg viewBox="0 0 36 36">
-                                <circle class="progress-bg-mini" cx="18" cy="18" r="16"/>
-                                <circle class="progress-fill-mini" cx="18" cy="18" r="16" id="progressMiniCircle"/>
-                            </svg>
+                        <!-- Progress ring around avatar -->
+                        <svg class="avatar-progress-ring" viewBox="0 0 44 44">
+                            <circle class="ring-track" cx="22" cy="22" r="19"/>
+                            <circle class="ring-progress" cx="22" cy="22" r="19" id="navProgressRing"/>
+                        </svg>
+                        <img src="" alt="Profile" class="profile-avatar user-avatar-img" id="userAvatar">
+                        <div class="avatar-initials" id="avatarInitials"></div>
+                        <div class="verified-badge-mini" id="navVerifiedBadge" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
                         </div>
                     </div>
                 </button>
-                <div class="dropdown-menu" id="profileDropdown">
-                    <a href="profile.html" class="dropdown-item">
+
+                <div class="dropdown-menu" id="profileDropdown" role="menu">
+                    <!-- User info header -->
+                    <div class="dropdown-user-info" id="dropdownUserInfo">
+                        <img src="" alt="" class="dropdown-avatar user-avatar-img" id="dropdownAvatar">
+                        <div class="dropdown-user-text">
+                            <span class="dropdown-user-name" id="dropdownName">Loading…</span>
+                            <span class="dropdown-user-email" id="dropdownEmail"></span>
+                        </div>
+                    </div>
+                    <hr class="dropdown-divider">
+                    <a href="my-profile.html" class="dropdown-item" role="menuitem">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                             <circle cx="12" cy="7" r="4"/>
                         </svg>
                         My Profile
                     </a>
-                    <a href="settings.html" class="dropdown-item">
+                    <a href="profile.html" class="dropdown-item" role="menuitem">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        Edit Profile
+                    </a>
+                    <a href="settings.html" class="dropdown-item" role="menuitem">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="12" r="3"/>
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
                         </svg>
                         Settings
                     </a>
                     <hr class="dropdown-divider">
-                    <a href="index.html" class="dropdown-item logout">
+                    <button class="dropdown-item logout" id="logoutBtn" role="menuitem">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
                             <polyline points="16 17 21 12 16 7"/>
                             <line x1="21" y1="12" x2="9" y2="12"/>
                         </svg>
                         Log Out
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -158,7 +180,7 @@
                 <div class="stories-container" id="storiesContainer">
                     <div class="story add-story">
                         <div class="story-avatar">
-                            <img src="static/images/default-avatar.jpg" alt="Add story">
+                            <img src="static/images/default-avatar.jpg" alt="Add story" class="user-avatar-img" id="addStoryAvatar">
                             <span class="add-icon">+</span>
                         </div>
                         <span class="story-name">Add Story</span>
@@ -333,6 +355,31 @@
 
         <!-- Right Sidebar -->
         <aside class="right-sidebar">
+            <div class="sidebar-section profile-summary-card" id="sidebarProfileCard">
+                <div class="profile-summary-header">
+                    <div class="summary-avatar-wrap">
+                        <img src="static/images/default-avatar.jpg" alt="" class="summary-avatar user-avatar-img">
+                        <div class="verified-badge-mini" id="sidebarVerifiedBadge" style="display:none;">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-summary-body">
+                    <h4 class="user-name">Loading...</h4>
+                    <p class="user-email" id="sidebarUserEmail"></p>
+                    <div class="profile-completeness-mini">
+                        <div class="completeness-info">
+                            <span>Profile Completion</span>
+                            <span class="completeness-pct" id="sidebarCompleteness">0%</span>
+                        </div>
+                        <div class="completeness-bar">
+                            <div class="completeness-fill" id="sidebarCompletenessBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <a href="my-profile.html" class="btn btn-outline btn-sm full-width">View Profile</a>
+                </div>
+            </div>
+
             <div class="sidebar-section">
                 <h3>Suggested Matches</h3>
                 <div class="suggested-profiles">

@@ -50,6 +50,7 @@ class LoginIn(BaseModel):
 class ProfilePatch(BaseModel):
     gender: Optional[str] = None
     dob: Optional[str] = None
+    maritalStatus: Optional[str] = None
     height: Optional[str] = None
     weight: Optional[str] = None
     religion: Optional[str] = None
@@ -59,6 +60,7 @@ class ProfilePatch(BaseModel):
     income: Optional[str] = None
     interests: Optional[str] = None
     lifestyle: Optional[str] = None
+    diet: Optional[str] = None
     motherTongue: Optional[str] = None
     languages: Optional[str] = None
     partnerAgeMin: Optional[str] = None
@@ -66,10 +68,10 @@ class ProfilePatch(BaseModel):
     partnerReligion: Optional[str] = None
     partnerEducation: Optional[str] = None
     partnerLocation: Optional[str] = None
-    profilePic: Optional[str] = None  # base64/data-url, per current frontend
-    biodata: Optional[str] = None  # base64/data-url, per current frontend
+    profilePic: Optional[str] = None  # base64/data-url
+    biodata: Optional[str] = None     # base64/data-url
     biodataName: Optional[str] = None
-    video: Optional[str] = None  # base64/data-url, per current frontend
+    video: Optional[str] = None       # base64/data-url (optional)
 
 
 class FavouriteIn(BaseModel):
@@ -168,6 +170,11 @@ async def dashboard_page() -> FileResponse:
 @app.get("/profile.html")
 async def profile_page() -> FileResponse:
     return FileResponse("frontend/profile.html")
+
+
+@app.get("/my-profile.html")
+async def my_profile_page() -> FileResponse:
+    return FileResponse("frontend/my-profile.html")
 
 
 @app.get("/explore.html")

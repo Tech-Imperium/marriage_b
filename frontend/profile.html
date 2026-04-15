@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Complete Profile - SoulMate</title>
+    <meta name="description" content="Complete your SoulMate profile to get better matches and connect with compatible partners.">
     <link rel="stylesheet" href="static/css/styles.css">
     <link rel="stylesheet" href="static/css/profile.css">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Top Navbar -->
-    <nav class="top-navbar">
+    <nav class="top-navbar" id="topNavbar">
         <div class="navbar-left">
             <a href="dashboard.html" class="logo">
                 <span class="logo-icon">&#9829;</span>
@@ -18,448 +19,543 @@
             </a>
         </div>
         <div class="navbar-right">
-            <a href="dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+            <a href="dashboard.html" class="btn btn-outline btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
         </div>
     </nav>
 
-    <div class="profile-container">
-        <div class="profile-header">
-            <h1>Complete Your Profile</h1>
-            <p>Fill in your details to get better matches</p>
-            <div class="profile-progress">
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+    <div class="profile-page-wrapper">
+        <!-- Sticky Side Progress Panel -->
+        <aside class="profile-side-panel" id="profileSidePanel">
+            <div class="side-panel-inner">
+                <div class="completion-ring-wrap">
+                    <svg class="completion-ring" viewBox="0 0 120 120">
+                        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+                        <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"/>
+                    </svg>
+                    <div class="ring-center">
+                        <span class="ring-percent" id="ringPercent">0%</span>
+                        <span class="ring-label">Complete</span>
+                    </div>
                 </div>
-                <span class="progress-text" id="progressPercent">0% Complete</span>
+                <h3 class="side-title">Profile Sections</h3>
+                <ul class="section-nav" id="sectionNav">
+                    <li class="section-nav-item" data-section="sec-personal">
+                        <span class="nav-dot" id="dot-sec-personal"></span>
+                        Personal Info
+                    </li>
+                    <li class="section-nav-item" data-section="sec-career">
+                        <span class="nav-dot" id="dot-sec-career"></span>
+                        Education &amp; Career
+                    </li>
+                    <li class="section-nav-item" data-section="sec-lifestyle">
+                        <span class="nav-dot" id="dot-sec-lifestyle"></span>
+                        Lifestyle &amp; Interests
+                    </li>
+                    <li class="section-nav-item" data-section="sec-languages">
+                        <span class="nav-dot" id="dot-sec-languages"></span>
+                        Languages
+                    </li>
+                    <li class="section-nav-item" data-section="sec-media">
+                        <span class="nav-dot" id="dot-sec-media"></span>
+                        Profile Media
+                    </li>
+                    <li class="section-nav-item" data-section="sec-partner">
+                        <span class="nav-dot" id="dot-sec-partner"></span>
+                        Partner Preferences
+                    </li>
+                </ul>
+                <div class="side-legend">
+                    <span class="legend-item"><span class="legend-dot required"></span>Required</span>
+                    <span class="legend-item"><span class="legend-dot optional"></span>Optional</span>
+                </div>
             </div>
-        </div>
+        </aside>
 
-        <form class="profile-form" id="profileForm">
-            <!-- Personal Information Section -->
-            <section class="form-section">
-                <h2 class="section-title">
-                    <span class="section-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                            <circle cx="12" cy="7" r="4"/>
-                        </svg>
-                    </span>
-                    Personal Information
-                </h2>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="gender">Gender</label>
-                        <select id="gender" name="gender" required>
-                            <option value="" disabled selected>Select Gender</option>
-                            <option value="male">Male</option>
-                            <option value="female">Female</option>
-                            <option value="other">Other</option>
-                        </select>
+        <!-- Main Form Area -->
+        <div class="profile-main">
+            <div class="profile-header">
+                <h1>Complete Your Profile</h1>
+                <p>Fill in your details to get better matches. Fields marked <span class="req-star">*</span> are mandatory.</p>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressBar" style="width: 0%"></div>
                     </div>
-                    <div class="form-group">
-                        <label for="dob">Date of Birth</label>
-                        <input type="date" id="dob" name="dob" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="height">Height</label>
-                        <select id="height" name="height" required>
-                            <option value="" disabled selected>Select Height</option>
-                            <option value="4'6">4'6" (137 cm)</option>
-                            <option value="4'7">4'7" (140 cm)</option>
-                            <option value="4'8">4'8" (142 cm)</option>
-                            <option value="4'9">4'9" (145 cm)</option>
-                            <option value="4'10">4'10" (147 cm)</option>
-                            <option value="4'11">4'11" (150 cm)</option>
-                            <option value="5'0">5'0" (152 cm)</option>
-                            <option value="5'1">5'1" (155 cm)</option>
-                            <option value="5'2">5'2" (157 cm)</option>
-                            <option value="5'3">5'3" (160 cm)</option>
-                            <option value="5'4">5'4" (163 cm)</option>
-                            <option value="5'5">5'5" (165 cm)</option>
-                            <option value="5'6">5'6" (168 cm)</option>
-                            <option value="5'7">5'7" (170 cm)</option>
-                            <option value="5'8">5'8" (173 cm)</option>
-                            <option value="5'9">5'9" (175 cm)</option>
-                            <option value="5'10">5'10" (178 cm)</option>
-                            <option value="5'11">5'11" (180 cm)</option>
-                            <option value="6'0">6'0" (183 cm)</option>
-                            <option value="6'1">6'1" (185 cm)</option>
-                            <option value="6'2">6'2" (188 cm)</option>
-                            <option value="6'3">6'3" (191 cm)</option>
-                            <option value="6'4">6'4" (193 cm)</option>
-                            <option value="6'5+">6'5"+ (196+ cm)</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="weight">Weight (kg)</label>
-                        <input type="number" id="weight" name="weight" placeholder="Enter weight in kg" min="30" max="200">
-                    </div>
-                    <div class="form-group">
-                        <label for="religion">Religion</label>
-                        <select id="religion" name="religion" required>
-                            <option value="" disabled selected>Select Religion</option>
-                            <option value="hindu">Hindu</option>
-                            <option value="muslim">Muslim</option>
-                            <option value="christian">Christian</option>
-                            <option value="sikh">Sikh</option>
-                            <option value="buddhist">Buddhist</option>
-                            <option value="jain">Jain</option>
-                            <option value="parsi">Parsi</option>
-                            <option value="jewish">Jewish</option>
-                            <option value="other">Other</option>
-                            <option value="no-religion">No Religion</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="location">Location</label>
-                        <input type="text" id="location" name="location" placeholder="City, State" required>
-                    </div>
+                    <span class="progress-text" id="progressPercent">0% Complete</span>
                 </div>
-            </section>
+            </div>
 
-            <!-- Education & Career Section -->
-            <section class="form-section">
-                <h2 class="section-title">
-                    <span class="section-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-                        </svg>
-                    </span>
-                    Education & Career
-                </h2>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="education">Highest Education</label>
-                        <select id="education" name="education" required>
-                            <option value="" disabled selected>Select Education</option>
-                            <option value="high-school">High School</option>
-                            <option value="diploma">Diploma</option>
-                            <option value="bachelors">Bachelor's Degree</option>
-                            <option value="masters">Master's Degree</option>
-                            <option value="doctorate">Doctorate/PhD</option>
-                            <option value="professional">Professional Degree (MD, JD, etc.)</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="profession">Profession</label>
-                        <input type="text" id="profession" name="profession" placeholder="e.g., Software Engineer" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="income">Annual Income</label>
-                        <select id="income" name="income">
-                            <option value="" disabled selected>Select Income Range</option>
-                            <option value="0-3">Below 3 Lakhs</option>
-                            <option value="3-5">3-5 Lakhs</option>
-                            <option value="5-10">5-10 Lakhs</option>
-                            <option value="10-20">10-20 Lakhs</option>
-                            <option value="20-30">20-30 Lakhs</option>
-                            <option value="30-50">30-50 Lakhs</option>
-                            <option value="50+">50+ Lakhs</option>
-                            <option value="prefer-not">Prefer not to say</option>
-                        </select>
-                    </div>
-                </div>
-            </section>
+            <!-- Global error banner -->
+            <div class="error-banner" id="errorBanner" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16"/>
+                </svg>
+                <span id="errorBannerText">Please fill in all required fields.</span>
+            </div>
 
-            <!-- Lifestyle & Interests Section -->
-            <section class="form-section">
-                <h2 class="section-title">
-                    <span class="section-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                        </svg>
-                    </span>
-                    Lifestyle & Interests
-                </h2>
-                <div class="form-grid">
-                    <div class="form-group full-width">
-                        <label>Interests (Select all that apply)</label>
-                        <div class="checkbox-grid">
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="interests" value="reading">
-                                <span class="checkbox-label">Reading</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="interests" value="music">
-                                <span class="checkbox-label">Music</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="interests" value="travel">
-                                <span class="checkbox-label">Travel</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="interests" value="cooking">
-                                <span class="checkbox-label">Cooking</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="interests" value="fitness">
-                                <span class="checkbox-label">Fitness</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="interests" value="movies">
-                                <span class="checkbox-label">Movies</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="interests" value="sports">
-                                <span class="checkbox-label">Sports</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="interests" value="art">
-                                <span class="checkbox-label">Art</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="interests" value="photography">
-                                <span class="checkbox-label">Photography</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="interests" value="gaming">
-                                <span class="checkbox-label">Gaming</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="interests" value="dancing">
-                                <span class="checkbox-label">Dancing</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="interests" value="yoga">
-                                <span class="checkbox-label">Yoga</span>
-                            </label>
+            <form class="profile-form" id="profileForm" novalidate>
+
+                <!-- ──────────────────────────────────── -->
+                <!-- SECTION 1: Personal Information      -->
+                <!-- ──────────────────────────────────── -->
+                <section class="form-section" id="sec-personal">
+                    <h2 class="section-title">
+                        <span class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </span>
+                        Personal Information
+                        <span class="section-badge" id="badge-sec-personal">0/6</span>
+                    </h2>
+                    <div class="form-grid">
+                        <div class="form-group" id="grp-gender">
+                            <label for="gender">Gender <span class="req-star">*</span></label>
+                            <select id="gender" name="gender">
+                                <option value="" disabled selected>Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="field-error" id="err-gender"></span>
+                        </div>
+                        <div class="form-group" id="grp-dob">
+                            <label for="dob">Date of Birth <span class="req-star">*</span></label>
+                            <input type="date" id="dob" name="dob">
+                            <span class="field-error" id="err-dob"></span>
+                        </div>
+                        <div class="form-group" id="grp-maritalStatus">
+                            <label for="maritalStatus">Marital Status <span class="req-star">*</span></label>
+                            <select id="maritalStatus" name="maritalStatus">
+                                <option value="" disabled selected>Select Status</option>
+                                <option value="never-married">Never Married</option>
+                                <option value="divorced">Divorced</option>
+                                <option value="widowed">Widowed</option>
+                                <option value="awaiting-divorce">Awaiting Divorce</option>
+                            </select>
+                            <span class="field-error" id="err-maritalStatus"></span>
+                        </div>
+                        <div class="form-group" id="grp-height">
+                            <label for="height">Height <span class="req-star">*</span></label>
+                            <select id="height" name="height">
+                                <option value="" disabled selected>Select Height</option>
+                                <option value="4'6">4'6" (137 cm)</option>
+                                <option value="4'7">4'7" (140 cm)</option>
+                                <option value="4'8">4'8" (142 cm)</option>
+                                <option value="4'9">4'9" (145 cm)</option>
+                                <option value="4'10">4'10" (147 cm)</option>
+                                <option value="4'11">4'11" (150 cm)</option>
+                                <option value="5'0">5'0" (152 cm)</option>
+                                <option value="5'1">5'1" (155 cm)</option>
+                                <option value="5'2">5'2" (157 cm)</option>
+                                <option value="5'3">5'3" (160 cm)</option>
+                                <option value="5'4">5'4" (163 cm)</option>
+                                <option value="5'5">5'5" (165 cm)</option>
+                                <option value="5'6">5'6" (168 cm)</option>
+                                <option value="5'7">5'7" (170 cm)</option>
+                                <option value="5'8">5'8" (173 cm)</option>
+                                <option value="5'9">5'9" (175 cm)</option>
+                                <option value="5'10">5'10" (178 cm)</option>
+                                <option value="5'11">5'11" (180 cm)</option>
+                                <option value="6'0">6'0" (183 cm)</option>
+                                <option value="6'1">6'1" (185 cm)</option>
+                                <option value="6'2">6'2" (188 cm)</option>
+                                <option value="6'3">6'3" (191 cm)</option>
+                                <option value="6'4">6'4" (193 cm)</option>
+                                <option value="6'5+">6'5"+ (196+ cm)</option>
+                            </select>
+                            <span class="field-error" id="err-height"></span>
+                        </div>
+                        <div class="form-group" id="grp-weight">
+                            <label for="weight">Weight (kg) <span class="opt-tag">Optional</span></label>
+                            <input type="number" id="weight" name="weight" placeholder="e.g. 65" min="30" max="200">
+                        </div>
+                        <div class="form-group" id="grp-religion">
+                            <label for="religion">Religion <span class="req-star">*</span></label>
+                            <select id="religion" name="religion">
+                                <option value="" disabled selected>Select Religion</option>
+                                <option value="hindu">Hindu</option>
+                                <option value="muslim">Muslim</option>
+                                <option value="christian">Christian</option>
+                                <option value="sikh">Sikh</option>
+                                <option value="buddhist">Buddhist</option>
+                                <option value="jain">Jain</option>
+                                <option value="parsi">Parsi</option>
+                                <option value="jewish">Jewish</option>
+                                <option value="other">Other</option>
+                                <option value="no-religion">No Religion</option>
+                            </select>
+                            <span class="field-error" id="err-religion"></span>
+                        </div>
+                        <div class="form-group full-width" id="grp-location">
+                            <label for="location">Location (City, State) <span class="req-star">*</span></label>
+                            <input type="text" id="location" name="location" placeholder="e.g. Mumbai, Maharashtra">
+                            <span class="field-error" id="err-location"></span>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="lifestyle">Lifestyle</label>
-                        <select id="lifestyle" name="lifestyle">
-                            <option value="" disabled selected>Select Lifestyle</option>
-                            <option value="simple">Simple & Modest</option>
-                            <option value="moderate">Moderate</option>
-                            <option value="lavish">Lavish & Luxurious</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="diet">Diet Preference</label>
-                        <select id="diet" name="diet">
-                            <option value="" disabled selected>Select Diet</option>
-                            <option value="vegetarian">Vegetarian</option>
-                            <option value="non-vegetarian">Non-Vegetarian</option>
-                            <option value="eggetarian">Eggetarian</option>
-                            <option value="vegan">Vegan</option>
-                        </select>
-                    </div>
-                </div>
-            </section>
+                </section>
 
-            <!-- Languages Section -->
-            <section class="form-section">
-                <h2 class="section-title">
-                    <span class="section-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 8l6 6"/>
-                            <path d="M4 14l6-6 2-3"/>
-                            <path d="M2 5h12"/>
-                            <path d="M7 2h1"/>
-                            <path d="M22 22l-5-10-5 10"/>
-                            <path d="M14 18h6"/>
-                        </svg>
-                    </span>
-                    Languages
-                </h2>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="motherTongue">Mother Tongue</label>
-                        <select id="motherTongue" name="motherTongue" required>
-                            <option value="" disabled selected>Select Mother Tongue</option>
-                            <option value="hindi">Hindi</option>
-                            <option value="english">English</option>
-                            <option value="bengali">Bengali</option>
-                            <option value="telugu">Telugu</option>
-                            <option value="marathi">Marathi</option>
-                            <option value="tamil">Tamil</option>
-                            <option value="gujarati">Gujarati</option>
-                            <option value="urdu">Urdu</option>
-                            <option value="kannada">Kannada</option>
-                            <option value="malayalam">Malayalam</option>
-                            <option value="punjabi">Punjabi</option>
-                            <option value="odia">Odia</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Known Languages (Select all that apply)</label>
-                        <div class="checkbox-grid compact">
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="knownLanguages" value="hindi">
-                                <span class="checkbox-label">Hindi</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="knownLanguages" value="english">
-                                <span class="checkbox-label">English</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="knownLanguages" value="bengali">
-                                <span class="checkbox-label">Bengali</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="knownLanguages" value="telugu">
-                                <span class="checkbox-label">Telugu</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="knownLanguages" value="marathi">
-                                <span class="checkbox-label">Marathi</span>
-                            </label>
-                            <label class="checkbox-item">
-                                <input type="checkbox" name="knownLanguages" value="tamil">
-                                <span class="checkbox-label">Tamil</span>
-                            </label>
+                <!-- ──────────────────────────────────── -->
+                <!-- SECTION 2: Education & Career        -->
+                <!-- ──────────────────────────────────── -->
+                <section class="form-section" id="sec-career">
+                    <h2 class="section-title">
+                        <span class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                            </svg>
+                        </span>
+                        Education &amp; Career
+                        <span class="section-badge" id="badge-sec-career">0/2</span>
+                    </h2>
+                    <div class="form-grid">
+                        <div class="form-group" id="grp-education">
+                            <label for="education">Highest Education <span class="req-star">*</span></label>
+                            <select id="education" name="education">
+                                <option value="" disabled selected>Select Education</option>
+                                <option value="high-school">High School / Secondary</option>
+                                <option value="diploma">Diploma / Certificate</option>
+                                <option value="bachelors">Bachelor's Degree</option>
+                                <option value="masters">Master's Degree</option>
+                                <option value="doctorate">Doctorate / PhD</option>
+                                <option value="professional">Professional Degree (MD, JD, CA, etc.)</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="field-error" id="err-education"></span>
+                        </div>
+                        <div class="form-group" id="grp-profession">
+                            <label for="profession">Profession / Occupation <span class="req-star">*</span></label>
+                            <input type="text" id="profession" name="profession" placeholder="e.g. Software Engineer, Doctor, Teacher">
+                            <span class="field-error" id="err-profession"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="income">Annual Income <span class="opt-tag">Optional</span></label>
+                            <select id="income" name="income">
+                                <option value="">Select Income Range</option>
+                                <option value="0-3">Below ₹3 Lakhs</option>
+                                <option value="3-5">₹3 – 5 Lakhs</option>
+                                <option value="5-10">₹5 – 10 Lakhs</option>
+                                <option value="10-20">₹10 – 20 Lakhs</option>
+                                <option value="20-30">₹20 – 30 Lakhs</option>
+                                <option value="30-50">₹30 – 50 Lakhs</option>
+                                <option value="50+">₹50+ Lakhs</option>
+                                <option value="prefer-not">Prefer not to say</option>
+                            </select>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
 
-            <!-- Profile Media Section -->
-            <section class="form-section">
-                <h2 class="section-title">
-                    <span class="section-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                            <circle cx="8.5" cy="8.5" r="1.5"/>
-                            <polyline points="21 15 16 10 5 21"/>
-                        </svg>
-                    </span>
-                    Profile Media
-                </h2>
-                <div class="media-upload-grid">
-                    <div class="upload-card">
-                        <div class="upload-preview" id="photoPreview">
+                <!-- ──────────────────────────────────── -->
+                <!-- SECTION 3: Lifestyle & Interests     -->
+                <!-- ──────────────────────────────────── -->
+                <section class="form-section" id="sec-lifestyle">
+                    <h2 class="section-title">
+                        <span class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </span>
+                        Lifestyle &amp; Interests
+                        <span class="section-badge opt-badge">Optional</span>
+                    </h2>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label>Interests <span class="opt-tag">Select all that apply</span></label>
+                            <div class="tag-group" id="interestsGroup">
+                                <label class="tag-item"><input type="checkbox" name="interests" value="reading"><span>📚 Reading</span></label>
+                                <label class="tag-item"><input type="checkbox" name="interests" value="music"><span>🎵 Music</span></label>
+                                <label class="tag-item"><input type="checkbox" name="interests" value="travel"><span>✈️ Travel</span></label>
+                                <label class="tag-item"><input type="checkbox" name="interests" value="cooking"><span>🍳 Cooking</span></label>
+                                <label class="tag-item"><input type="checkbox" name="interests" value="fitness"><span>💪 Fitness</span></label>
+                                <label class="tag-item"><input type="checkbox" name="interests" value="movies"><span>🎬 Movies</span></label>
+                                <label class="tag-item"><input type="checkbox" name="interests" value="sports"><span>⚽ Sports</span></label>
+                                <label class="tag-item"><input type="checkbox" name="interests" value="art"><span>🎨 Art</span></label>
+                                <label class="tag-item"><input type="checkbox" name="interests" value="photography"><span>📷 Photography</span></label>
+                                <label class="tag-item"><input type="checkbox" name="interests" value="gaming"><span>🎮 Gaming</span></label>
+                                <label class="tag-item"><input type="checkbox" name="interests" value="dancing"><span>💃 Dancing</span></label>
+                                <label class="tag-item"><input type="checkbox" name="interests" value="yoga"><span>🧘 Yoga</span></label>
+                                <label class="tag-item"><input type="checkbox" name="interests" value="gardening"><span>🌿 Gardening</span></label>
+                                <label class="tag-item"><input type="checkbox" name="interests" value="writing"><span>✍️ Writing</span></label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="lifestyle">Lifestyle</label>
+                            <select id="lifestyle" name="lifestyle">
+                                <option value="">Select Lifestyle</option>
+                                <option value="simple">Simple &amp; Modest</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="lavish">Lavish &amp; Luxurious</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="diet">Diet Preference</label>
+                            <select id="diet" name="diet">
+                                <option value="">Select Diet</option>
+                                <option value="vegetarian">Vegetarian</option>
+                                <option value="non-vegetarian">Non-Vegetarian</option>
+                                <option value="eggetarian">Eggetarian</option>
+                                <option value="vegan">Vegan</option>
+                                <option value="jain">Jain</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ──────────────────────────────────── -->
+                <!-- SECTION 4: Languages                 -->
+                <!-- ──────────────────────────────────── -->
+                <section class="form-section" id="sec-languages">
+                    <h2 class="section-title">
+                        <span class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/>
+                                <path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/>
+                            </svg>
+                        </span>
+                        Languages
+                        <span class="section-badge" id="badge-sec-languages">0/1</span>
+                    </h2>
+                    <div class="form-grid">
+                        <div class="form-group" id="grp-motherTongue">
+                            <label for="motherTongue">Mother Tongue <span class="req-star">*</span></label>
+                            <select id="motherTongue" name="motherTongue">
+                                <option value="" disabled selected>Select Mother Tongue</option>
+                                <option value="hindi">Hindi</option>
+                                <option value="english">English</option>
+                                <option value="bengali">Bengali</option>
+                                <option value="telugu">Telugu</option>
+                                <option value="marathi">Marathi</option>
+                                <option value="tamil">Tamil</option>
+                                <option value="gujarati">Gujarati</option>
+                                <option value="urdu">Urdu</option>
+                                <option value="kannada">Kannada</option>
+                                <option value="malayalam">Malayalam</option>
+                                <option value="punjabi">Punjabi</option>
+                                <option value="odia">Odia</option>
+                                <option value="assamese">Assamese</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="field-error" id="err-motherTongue"></span>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Languages Known <span class="opt-tag">Select all that apply</span></label>
+                            <div class="tag-group">
+                                <label class="tag-item"><input type="checkbox" name="knownLanguages" value="hindi"><span>Hindi</span></label>
+                                <label class="tag-item"><input type="checkbox" name="knownLanguages" value="english"><span>English</span></label>
+                                <label class="tag-item"><input type="checkbox" name="knownLanguages" value="bengali"><span>Bengali</span></label>
+                                <label class="tag-item"><input type="checkbox" name="knownLanguages" value="telugu"><span>Telugu</span></label>
+                                <label class="tag-item"><input type="checkbox" name="knownLanguages" value="marathi"><span>Marathi</span></label>
+                                <label class="tag-item"><input type="checkbox" name="knownLanguages" value="tamil"><span>Tamil</span></label>
+                                <label class="tag-item"><input type="checkbox" name="knownLanguages" value="gujarati"><span>Gujarati</span></label>
+                                <label class="tag-item"><input type="checkbox" name="knownLanguages" value="urdu"><span>Urdu</span></label>
+                                <label class="tag-item"><input type="checkbox" name="knownLanguages" value="kannada"><span>Kannada</span></label>
+                                <label class="tag-item"><input type="checkbox" name="knownLanguages" value="malayalam"><span>Malayalam</span></label>
+                                <label class="tag-item"><input type="checkbox" name="knownLanguages" value="punjabi"><span>Punjabi</span></label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ──────────────────────────────────── -->
+                <!-- SECTION 5: Profile Media             -->
+                <!-- ──────────────────────────────────── -->
+                <section class="form-section" id="sec-media">
+                    <h2 class="section-title">
+                        <span class="section-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
                                 <circle cx="8.5" cy="8.5" r="1.5"/>
                                 <polyline points="21 15 16 10 5 21"/>
                             </svg>
-                            <img src="" alt="Profile preview" class="preview-image" id="photoImg">
-                        </div>
-                        <div class="upload-info">
-                            <h4>Profile Photo</h4>
-                            <p>Upload a clear photo of yourself</p>
-                            <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*" class="file-input">
-                            <label for="profilePhoto" class="btn btn-outline btn-sm">Choose Photo</label>
-                        </div>
-                    </div>
-                    <div class="upload-card">
-                        <div class="upload-preview" id="videoPreview">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polygon points="23 7 16 12 23 17 23 7"/>
-                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
-                            </svg>
-                            <video src="" class="preview-video" id="videoEl"></video>
-                        </div>
-                        <div class="upload-info">
-                            <h4>Identity Video</h4>
-                            <p>Record a short video to verify identity</p>
-                            <input type="file" id="identityVideo" name="identityVideo" accept="video/*" class="file-input">
-                            <label for="identityVideo" class="btn btn-outline btn-sm">Choose Video</label>
-                        </div>
-                    </div>
-                    <div class="upload-card">
-                        <div class="upload-preview" id="biodataPreview">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                <polyline points="14 2 14 8 20 8"/>
-                                <line x1="16" y1="13" x2="8" y2="13"/>
-                                <line x1="16" y1="17" x2="8" y2="17"/>
-                                <polyline points="10 9 9 9 8 9"/>
-                            </svg>
-                        </div>
-                        <div class="upload-info">
-                            <h4>Biodata (PDF)</h4>
-                            <p>Upload your biodata in PDF format</p>
-                            <input type="file" id="biodata" name="biodata" accept=".pdf" class="file-input">
-                            <label for="biodata" class="btn btn-outline btn-sm">Choose PDF</label>
-                            <span class="file-name" id="biodataName"></span>
-                        </div>
-                    </div>
-                </div>
-            </section>
+                        </span>
+                        Profile Media
+                        <span class="section-badge" id="badge-sec-media">0/2</span>
+                    </h2>
 
-            <!-- Partner Preferences Section -->
-            <section class="form-section">
-                <h2 class="section-title">
-                    <span class="section-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                            <circle cx="9" cy="7" r="4"/>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    <div class="media-upload-grid">
+                        <!-- Profile Photo (MANDATORY) -->
+                        <div class="upload-card" id="grp-profilePic">
+                            <div class="upload-preview" id="photoPreviewBox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="upload-icon">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <img src="" alt="Profile preview" class="preview-img" id="photoPreviewImg">
+                                <button type="button" class="remove-media-btn" id="removePhoto" style="display:none;" title="Remove photo">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                </button>
+                            </div>
+                            <div class="upload-info">
+                                <h4>Profile Photo <span class="req-star">*</span></h4>
+                                <p>A clear, recent photo of yourself (JPG/PNG, max 5 MB)</p>
+                                <input type="file" id="profilePic" name="profilePic" accept="image/jpeg,image/png,image/webp" class="file-input">
+                                <label for="profilePic" class="btn btn-outline btn-sm upload-btn" id="photoLabel">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                    Choose Photo
+                                </label>
+                                <span class="field-error" id="err-profilePic"></span>
+                            </div>
+                        </div>
+
+                        <!-- Biodata PDF (MANDATORY) -->
+                        <div class="upload-card" id="grp-biodata">
+                            <div class="upload-preview pdf-preview" id="biodataPreviewBox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="upload-icon">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10 9 9 9 8 9"/>
+                                </svg>
+                                <div class="pdf-uploaded" id="pdfUploaded" style="display:none;">
+                                    <div class="pdf-icon">PDF</div>
+                                    <span class="pdf-name" id="biodataFileName">biodata.pdf</span>
+                                </div>
+                                <button type="button" class="remove-media-btn" id="removeBiodata" style="display:none;" title="Remove PDF">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                </button>
+                            </div>
+                            <div class="upload-info">
+                                <h4>Biodata <span class="req-star">*</span></h4>
+                                <p>Upload your biodata in PDF format (max 10 MB)</p>
+                                <input type="file" id="biodata" name="biodata" accept="application/pdf" class="file-input">
+                                <label for="biodata" class="btn btn-outline btn-sm upload-btn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                    Choose PDF
+                                </label>
+                                <span class="field-error" id="err-biodata"></span>
+                            </div>
+                        </div>
+
+                        <!-- Identity Video (OPTIONAL) -->
+                        <div class="upload-card">
+                            <div class="upload-preview video-preview-box" id="videoPreviewBox">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="upload-icon">
+                                    <polygon points="23 7 16 12 23 17 23 7"/>
+                                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                                </svg>
+                                <video class="preview-video" id="videoEl" controls style="display:none;"></video>
+                                <button type="button" class="remove-media-btn" id="removeVideo" style="display:none;" title="Remove video">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                </button>
+                            </div>
+                            <div class="upload-info">
+                                <h4>Identity Video <span class="opt-tag">Optional</span></h4>
+                                <p>Short verification video — adds a verified badge to your profile (MP4/MOV, max 50 MB)</p>
+                                <input type="file" id="video" name="video" accept="video/mp4,video/quicktime,video/webm" class="file-input">
+                                <label for="video" class="btn btn-outline btn-sm upload-btn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                    Choose Video
+                                </label>
+                                <div class="optional-note">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
+                                        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16"/>
+                                    </svg>
+                                    Uploading a video earns a <strong>Verified</strong> badge
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ──────────────────────────────────── -->
+                <!-- SECTION 6: Partner Preferences       -->
+                <!-- ──────────────────────────────────── -->
+                <section class="form-section" id="sec-partner">
+                    <h2 class="section-title">
+                        <span class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </span>
+                        Partner Preferences
+                        <span class="section-badge opt-badge">Optional</span>
+                    </h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Preferred Age Range</label>
+                            <div class="range-inputs">
+                                <input type="number" id="partnerAgeMin" name="partnerAgeMin" placeholder="Min age" min="18" max="70">
+                                <span class="range-sep">to</span>
+                                <input type="number" id="partnerAgeMax" name="partnerAgeMax" placeholder="Max age" min="18" max="70">
+                            </div>
+                            <span class="field-error" id="err-partnerAge"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="partnerReligion">Preferred Religion</label>
+                            <select id="partnerReligion" name="partnerReligion">
+                                <option value="">Any Religion</option>
+                                <option value="hindu">Hindu</option>
+                                <option value="muslim">Muslim</option>
+                                <option value="christian">Christian</option>
+                                <option value="sikh">Sikh</option>
+                                <option value="buddhist">Buddhist</option>
+                                <option value="jain">Jain</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="partnerEducation">Preferred Education</label>
+                            <select id="partnerEducation" name="partnerEducation">
+                                <option value="">Any Education</option>
+                                <option value="high-school+">High School &amp; Above</option>
+                                <option value="bachelors+">Bachelor's &amp; Above</option>
+                                <option value="masters+">Master's &amp; Above</option>
+                                <option value="doctorate">Doctorate</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="partnerLocation">Preferred Location</label>
+                            <input type="text" id="partnerLocation" name="partnerLocation" placeholder="e.g. Mumbai, Delhi, Bangalore (comma separated)">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="saveDraft">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                            <polyline points="17 21 17 13 7 13 7 21"/>
+                            <polyline points="7 3 7 8 15 8"/>
                         </svg>
-                    </span>
-                    Partner Preferences
-                </h2>
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="prefAgeMin">Preferred Age Range</label>
-                        <div class="range-inputs">
-                            <input type="number" id="prefAgeMin" name="prefAgeMin" placeholder="Min" min="18" max="70">
-                            <span>to</span>
-                            <input type="number" id="prefAgeMax" name="prefAgeMax" placeholder="Max" min="18" max="70">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="prefHeightMin">Preferred Height</label>
-                        <div class="range-inputs">
-                            <select id="prefHeightMin" name="prefHeightMin">
-                                <option value="">Min Height</option>
-                                <option value="4'6">4'6"</option>
-                                <option value="5'0">5'0"</option>
-                                <option value="5'4">5'4"</option>
-                                <option value="5'8">5'8"</option>
-                                <option value="6'0">6'0"</option>
-                            </select>
-                            <span>to</span>
-                            <select id="prefHeightMax" name="prefHeightMax">
-                                <option value="">Max Height</option>
-                                <option value="5'4">5'4"</option>
-                                <option value="5'8">5'8"</option>
-                                <option value="6'0">6'0"</option>
-                                <option value="6'4">6'4"</option>
-                                <option value="6'5+">6'5"+</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="prefReligion">Preferred Religion</label>
-                        <select id="prefReligion" name="prefReligion">
-                            <option value="">Any Religion</option>
-                            <option value="hindu">Hindu</option>
-                            <option value="muslim">Muslim</option>
-                            <option value="christian">Christian</option>
-                            <option value="sikh">Sikh</option>
-                            <option value="buddhist">Buddhist</option>
-                            <option value="jain">Jain</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="prefEducation">Preferred Education</label>
-                        <select id="prefEducation" name="prefEducation">
-                            <option value="">Any Education</option>
-                            <option value="bachelors+">Bachelor's & Above</option>
-                            <option value="masters+">Master's & Above</option>
-                            <option value="doctorate">Doctorate</option>
-                        </select>
-                    </div>
-                    <div class="form-group full-width">
-                        <label for="prefLocation">Preferred Location</label>
-                        <input type="text" id="prefLocation" name="prefLocation" placeholder="e.g., Mumbai, Delhi, Bangalore (comma separated)">
-                    </div>
+                        Save Draft
+                    </button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                        Save &amp; Complete Profile
+                    </button>
                 </div>
-            </section>
+            </form>
+        </div>
+    </div>
 
-            <!-- Form Actions -->
-            <div class="form-actions">
-                <button type="button" class="btn btn-outline" id="saveDraft">Save as Draft</button>
-                <button type="submit" class="btn btn-primary">Save & Continue</button>
-            </div>
-        </form>
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+        <div class="loader-wrap">
+            <div class="spinner"></div>
+            <p id="loadingText">Saving your profile...</p>
+        </div>
     </div>
 
     <script src="static/js/script.js"></script>

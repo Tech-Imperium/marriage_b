@@ -33,24 +33,31 @@ const UserSession = {
     
     getProfileCompletion: function() {
         const user = this.getUser();
-        if (!user || !user.profile) return 0;
-        
+        if (!user) return 0;
+
+        // If profile.js already computed it, use that
+        if (user.profile && user.profile._completionPercent !== undefined) {
+            return user.profile._completionPercent;
+        }
+
+        if (!user.profile) return 0;
+
         const profile = user.profile;
-        const requiredFields = [
-            'gender', 'dob', 'height', 'weight', 'religion', 
-            'location', 'education', 'profession', 'income',
-            'interests', 'lifestyle', 'motherTongue', 'languages',
-            'profilePic', 'biodata', 'video'
+        // Mandatory fields only — video is OPTIONAL and NOT counted
+        const mandatoryFields = [
+            'gender', 'dob', 'maritalStatus', 'height', 'religion',
+            'location', 'education', 'profession', 'motherTongue',
+            'profilePic', 'biodata'
         ];
-        
+
         let completed = 0;
-        requiredFields.forEach(field => {
+        mandatoryFields.forEach(field => {
             if (profile[field] && profile[field] !== '') {
                 completed++;
             }
         });
-        
-        return Math.round((completed / requiredFields.length) * 100);
+
+        return Math.round((completed / mandatoryFields.length) * 100);
     }
 };
 
