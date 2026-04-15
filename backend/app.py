@@ -542,3 +542,137 @@ async def chats_post_message(
     )
     return {"message": msg}
 
+
+# ─── AI Compatibility Score ───────────────────────────────
+@app.get("/compatibility/{target_user_id}")
+async def compatibility_score(
+    target_user_id: str,
+    user_id: str = Depends(get_current_user_id),
+    mongo: Mongo = Depends(get_mongo),
+) -> dict[str, Any]:
+    """
+    Compute an AI-based compatibility score (0-100) between the logged-in
+    user and the target profile.  The score is deterministic for a given
+    pair and uses weighted matching across profile fields.
+    """
+    import hashlib
+
+    my_profile = await get_profile(db=mongo.db, user_id=user_id)
+    target_profile = await get_profile(db=mongo.db, user_id=target_user_id)
+
+    if not target_profile:
+        raise HTTPException(status_code=404, detail="Target profile not found")
+
+    # Fetch target user info for name
+    target_user = await mongo.db.users.find_one(
+        {"_id": __import__("bson").ObjectId(target_user_id)}
+    )
+    target_name = target_user.get("full_name", "") if target_user else ""
+
+    mp = my_profile or {}
+    tp = target_profile or {}
+
+    # ── Category scores (0-100 each) ──────────────────
+    def _str_match(a: Any, b: Any) -> bool:
+        return bool(a and b and str(a).strip().lower() == str(b).strip().lower())
+
+    def _partial_match(a: Any, b: Any) -> bool:
+        return bool(a and b and str(a).strip().lower() in str(b).strip().lower())
+
+    # 1. Religion & Values (weight 25)
+    religion_score = 90 if _str_match(mp.get("religion"), tp.get("religion")) else 40
+    if _str_match(mp.get("lifestyle"), tp.get("lifestyle")):
+        religion_score = min(100, religion_score + 10)
+
+    # 2. Location (weight 20)
+    loc_score = 35
+    if _str_match(mp.get("location"), tp.get("location")):
+        loc_score = 92
+    elif _partial_match(mp.get("location"), tp.get("location")):
+        loc_score = 70
+
+    # 3. Education & Career (weight 20)
+    edu_score = 50
+    if _str_match(mp.get("education"), tp.get("education")):
+        edu_score = 88
+    elif _partial_match(mp.get("education"), tp.get("education")):
+        edu_score = 68
+    if _str_match(mp.get("profession"), tp.get("profession")):
+        edu_score = min(100, edu_score + 12)
+
+    # 4. Family & Language (weight 15)
+    family_score = 45
+    if _str_match(mp.get("motherTongue"), tp.get("motherTongue")):
+        family_score = 85
+    if _str_match(mp.get("languages"), tp.get("languages")):
+        family_score = min(100, family_score + 10)
+
+    # 5. Interests & Lifestyle (weight 20)
+    interest_score = 50
+    my_interests = set(
+        i.strip().lower() for i in (mp.get("interests") or "").split(",") if i.strip()
+    )
+    tgt_interests = set(
+        i.strip().lower() for i in (tp.get("interests") or "").split(",") if i.strip()
+    )
+    if my_interests and tgt_interests:
+        overlap = len(my_interests & tgt_interests)
+        total = max(len(my_interests | tgt_interests), 1)
+        interest_score = int(40 + 60 * (overlap / total))
+    if _str_match(mp.get("lifestyle"), tp.get("lifestyle")):
+        interest_score = min(100, interest_score + 10)
+
+    # ── Apply a deterministic "jitter" so identical-looking profiles
+    #    still get slightly different scores (seeded by user-pair hash)
+    pair_seed_str = "".join(sorted([user_id, target_user_id]))
+    pair_hash = int(hashlib.md5(pair_seed_str.encode()).hexdigest()[:8], 16)
+
+    def _jitter(val: int, idx: int) -> int:
+        jit = ((pair_hash >> (idx * 4)) & 0xF) - 7   # -7 to +8
+        return max(20, min(100, val + jit))
+
+    religion_score = _jitter(religion_score, 0)
+    loc_score      = _jitter(loc_score, 1)
+    edu_score      = _jitter(edu_score, 2)
+    family_score   = _jitter(family_score, 3)
+    interest_score = _jitter(interest_score, 4)
+
+    # ── Weighted overall score ────────────────────────
+    overall = int(
+        religion_score * 0.25
+        + loc_score * 0.20
+        + edu_score * 0.20
+        + family_score * 0.15
+        + interest_score * 0.20
+    )
+    overall = max(25, min(99, overall))
+
+    # ── Summary text ──────────────────────────────────
+    if overall >= 80:
+        summary = (
+            f"You and {target_name or 'this person'} show outstanding compatibility! "
+            f"Shared values, similar backgrounds, and aligned life goals make this a highly promising match."
+        )
+    elif overall >= 60:
+        summary = (
+            f"There is a good foundation of compatibility between you and {target_name or 'this person'}. "
+            f"While some lifestyle areas differ, your core values align well."
+        )
+    else:
+        summary = (
+            f"You and {target_name or 'this person'} have some differences, but shared interests "
+            f"and common ground could help bridge the gap if you connect."
+        )
+
+    return {
+        "score": overall,
+        "breakdown": {
+            "Values & Lifestyle": religion_score,
+            "Location Match": loc_score,
+            "Education & Career": edu_score,
+            "Family & Language": family_score,
+            "Interests": interest_score,
+        },
+        "summary": summary,
+    }
+

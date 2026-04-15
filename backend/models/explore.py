@@ -4,6 +4,8 @@ from typing import Any, Optional
 
 from bson import ObjectId
 
+# Gemini key for explore compatibility flows.
+GEMINI_API_KEY = ""
 
 async def list_profiles(
     *,
@@ -48,11 +50,17 @@ async def list_profiles(
             {
                 "userId": str(p["user_id"]),
                 "name": u.get("full_name", ""),
+                "username": u.get("username", ""),
                 "location": p.get("location"),
                 "profession": p.get("profession"),
                 "education": p.get("education"),
                 "religion": p.get("religion"),
                 "height": p.get("height"),
+                "gender": p.get("gender"),
+                "income": p.get("income"),
+                "interests": p.get("interests"),
+                "lifestyle": p.get("lifestyle"),
+                "motherTongue": p.get("mother_tongue"),
                 "verified": bool(p.get("video")),
                 "profilePic": p.get("profile_pic"),
                 "dob": p.get("dob"),
