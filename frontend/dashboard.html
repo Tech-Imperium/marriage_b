@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SoulMate</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+    <link rel="stylesheet" href="static/css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Complete Profile Modal -->
+    <!-- <div class="modal-overlay" id="completeProfileModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Complete Your Profile</h3>
+                <p>Your profile is incomplete. Complete it to get better matches!</p>
+            </div>
+            <div class="modal-body">
+                <div class="profile-progress-ring">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="progress-bg" cx="50" cy="50" r="45"/>
+                        <circle class="progress-fill" cx="50" cy="50" r="45" id="progressCircle"/>
+                    </svg>
+                    <span class="progress-text" id="progressText">30%</span>
+                </div>
+                <p class="progress-label">Profile Completion</p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="skipProfile">Skip for Now</button>
+                <a href="profile.html" class="btn btn-primary">Complete Profile</a>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Top Navbar -->
+    <nav class="top-navbar">
+        <div class="navbar-left">
+            <a href="dashboard.html" class="logo">
+                <span class="logo-icon">&#9829;</span>
+                <span class="logo-text">SoulMate</span>
+            </a>
+        </div>
+        <div class="navbar-center">
+            <div class="search-bar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <input type="text" placeholder="Search profiles...">
+            </div>
+        </div>
+        <div class="navbar-right">
+            <button class="icon-btn notification-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span class="notification-badge">3</span>
+            </button>
+            <div class="profile-dropdown">
+                <button class="profile-btn" id="profileDropdownBtn">
+                    <div class="profile-avatar-wrapper">
+                        <img src="static/images/default-avatar.jpg" alt="Profile" class="profile-avatar" id="userAvatar">
+                        <div class="profile-progress-mini" id="profileProgressMini">
+                            <svg viewBox="0 0 36 36">
+                                <circle class="progress-bg-mini" cx="18" cy="18" r="16"/>
+                                <circle class="progress-fill-mini" cx="18" cy="18" r="16" id="progressMiniCircle"/>
+                            </svg>
+                        </div>
+                    </div>
+                </button>
+                <div class="dropdown-menu" id="profileDropdown">
+                    <a href="profile.html" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                        My Profile
+                    </a>
+                    <a href="settings.html" class="dropdown-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                        Settings
+                    </a>
+                    <hr class="dropdown-divider">
+                    <a href="index.html" class="dropdown-item logout">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        Log Out
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <span>Home</span>
+                </a>
+                <a href="explore.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <span>Explore</span>
+                </a>
+                <a href="chat.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    <span>Chat</span>
+                    <span class="badge">5</span>
+                </a>
+                <a href="requests.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="8.5" cy="7" r="4"/>
+                        <line x1="20" y1="8" x2="20" y2="14"/>
+                        <line x1="23" y1="11" x2="17" y2="11"/>
+                    </svg>
+                    <span>Requests</span>
+                    <span class="badge">12</span>
+                </a>
+                <a href="favourites.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span>Favourites</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stories Section -->
+            <section class="stories-section">
+                <div class="stories-container" id="storiesContainer">
+                    <div class="story add-story">
+                        <div class="story-avatar">
+                            <img src="static/images/default-avatar.jpg" alt="Add story">
+                            <span class="add-icon">+</span>
+                        </div>
+                        <span class="story-name">Add Story</span>
+                    </div>
+                    <!-- Stories will be loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Feed Section -->
+            <section class="feed-section">
+                <!-- Post Card -->
+                <article class="post-card" data-post-id="1">
+                    <div class="post-header">
+                        <div class="post-user">
+                            <img src="static/images/user1.jpg" alt="Priya Sharma" class="post-avatar">
+                            <div class="post-user-info">
+                                <span class="post-username">Priya Sharma</span>
+                                <span class="post-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <button class="post-menu-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="12" cy="5" r="1.5"/>
+                                <circle cx="12" cy="12" r="1.5"/>
+                                <circle cx="12" cy="19" r="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="post-content">
+                        <p>Looking forward to connecting with like-minded people. Believe in traditional values with a modern outlook. Music and travel enthusiast!</p>
+                    </div>
+                    <div class="post-image">
+                        <img src="static/images/post1.jpg" alt="Post image">
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn like-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            <span>124</span>
+                        </button>
+                        <button class="action-btn comment-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <span>32</span>
+                        </button>
+                        <button class="action-btn share-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="18" cy="5" r="3"/>
+                                <circle cx="6" cy="12" r="3"/>
+                                <circle cx="18" cy="19" r="3"/>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                            </svg>
+                        </button>
+                        <button class="action-btn save-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="post-card" data-post-id="2">
+                    <div class="post-header">
+                        <div class="post-user">
+                            <img src="static/images/user2.jpg" alt="Rahul Verma" class="post-avatar">
+                            <div class="post-user-info">
+                                <span class="post-username">Rahul Verma</span>
+                                <span class="post-time">5 hours ago</span>
+                            </div>
+                        </div>
+                        <button class="post-menu-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="12" cy="5" r="1.5"/>
+                                <circle cx="12" cy="12" r="1.5"/>
+                                <circle cx="12" cy="19" r="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="post-content">
+                        <p>Software Engineer at a leading tech company. Passionate about cricket and cooking. Looking for someone who shares similar interests and values family.</p>
+                    </div>
+                    <div class="post-image">
+                        <img src="static/images/post2.jpg" alt="Post image">
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn like-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            <span>89</span>
+                        </button>
+                        <button class="action-btn comment-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <span>18</span>
+                        </button>
+                        <button class="action-btn share-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="18" cy="5" r="3"/>
+                                <circle cx="6" cy="12" r="3"/>
+                                <circle cx="18" cy="19" r="3"/>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                            </svg>
+                        </button>
+                        <button class="action-btn save-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="post-card" data-post-id="3">
+                    <div class="post-header">
+                        <div class="post-user">
+                            <img src="static/images/user3.jpg" alt="Ananya Patel" class="post-avatar">
+                            <div class="post-user-info">
+                                <span class="post-username">Ananya Patel</span>
+                                <span class="post-time">1 day ago</span>
+                            </div>
+                        </div>
+                        <button class="post-menu-btn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <circle cx="12" cy="5" r="1.5"/>
+                                <circle cx="12" cy="12" r="1.5"/>
+                                <circle cx="12" cy="19" r="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="post-content">
+                        <p>Doctor by profession, artist by heart. Love painting landscapes and exploring new cuisines. Seeking a caring and understanding partner.</p>
+                    </div>
+                    <div class="post-image">
+                        <img src="static/images/post3.jpg" alt="Post image">
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn like-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                            <span>256</span>
+                        </button>
+                        <button class="action-btn comment-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <span>45</span>
+                        </button>
+                        <button class="action-btn share-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="18" cy="5" r="3"/>
+                                <circle cx="6" cy="12" r="3"/>
+                                <circle cx="18" cy="19" r="3"/>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                            </svg>
+                        </button>
+                        <button class="action-btn save-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+            <div class="sidebar-section">
+                <h3>Suggested Matches</h3>
+                <div class="suggested-profiles">
+                    <div class="suggested-profile">
+                        <img src="static/images/match1.jpg" alt="Neha Singh" class="suggested-avatar">
+                        <div class="suggested-info">
+                            <span class="suggested-name">Neha Singh</span>
+                            <span class="suggested-detail">26, Mumbai</span>
+                        </div>
+                        <button class="btn btn-sm btn-primary">Connect</button>
+                    </div>
+                    <div class="suggested-profile">
+                        <img src="static/images/match2.jpg" alt="Vikram Joshi" class="suggested-avatar">
+                        <div class="suggested-info">
+                            <span class="suggested-name">Vikram Joshi</span>
+                            <span class="suggested-detail">29, Delhi</span>
+                        </div>
+                        <button class="btn btn-sm btn-primary">Connect</button>
+                    </div>
+                    <div class="suggested-profile">
+                        <img src="static/images/match3.jpg" alt="Meera Kapoor" class="suggested-avatar">
+                        <div class="suggested-info">
+                            <span class="suggested-name">Meera Kapoor</span>
+                            <span class="suggested-detail">24, Bangalore</span>
+                        </div>
+                        <button class="btn btn-sm btn-primary">Connect</button>
+                    </div>
+                </div>
+                <a href="explore.html" class="see-all-link">See All Matches</a>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>AI Compatibility</h3>
+                <div class="compatibility-card">
+                    <div class="compatibility-score">
+                        <span class="score">92%</span>
+                        <span class="label">Match Score</span>
+                    </div>
+                    <p>Based on your preferences and profile, we found highly compatible matches for you.</p>
+                    <a href="explore.html?filter=ai" class="btn btn-outline btn-sm">View AI Matches</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <a href="dashboard.html" class="mobile-nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+        </a>
+        <a href="explore.html" class="mobile-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+            </svg>
+        </a>
+        <a href="chat.html" class="mobile-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+        </a>
+        <a href="favourites.html" class="mobile-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+        </a>
+        <a href="profile.html" class="mobile-nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+        </a>
+    </nav>
+
+    <script src="static/js/script.js"></script>
+    <script src="static/js/main.js"></script>
+    <script src="static/js/api.js"></script>
+    <script src="static/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulMate - Find Your Perfect Match</title>
+    <link rel="stylesheet" href="static/css/styles.css">
+    <link rel="stylesheet" href="static/css/index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">&#9829;</span>
+                <span class="logo-text">SoulMate</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="nav-auth">
+                <a href="login.html" class="btn btn-outline">Log In</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="login.html">Log In</a>
+        <a href="signup.html">Sign Up</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Your <span class="highlight">Perfect Match</span></h1>
+            <p>A trusted matrimonial platform where meaningful connections begin. Our AI-powered compatibility matching and verified profiles ensure you find the partner of your dreams.</p>
+            <div class="hero-buttons">
+                <a href="signup.html" class="btn btn-primary btn-lg">Get Started Free</a>
+                <a href="#features" class="btn btn-outline btn-lg">Learn More</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">50K+</span>
+                    <span class="stat-label">Happy Couples</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">200K+</span>
+                    <span class="stat-label">Verified Profiles</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-image-wrapper">
+                <img src="static/images/hero-couple.jpg" alt="Happy couple" id="heroImage">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>Why Choose <span class="highlight">SoulMate</span></h2>
+            <p>Our platform is designed with trust, privacy, and meaningful connections at its core.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                </div>
+                <h3>Authenticated Profiles</h3>
+                <p>Every profile undergoes strict verification including ID proof, video verification, and background checks for your safety.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        <path d="M8 9h8"/>
+                        <path d="M8 13h6"/>
+                    </svg>
+                </div>
+                <h3>Consent-Based Chatting</h3>
+                <p>Start conversations only when both parties express mutual interest. Your privacy and comfort are our priority.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <circle cx="12" cy="17" r="0.5"/>
+                    </svg>
+                </div>
+                <h3>AI Compatibility Check</h3>
+                <p>Our advanced AI analyzes preferences, values, and personalities to suggest highly compatible matches.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="about">
+        <div class="section-header">
+            <h2>How It <span class="highlight">Works</span></h2>
+            <p>Your journey to finding the perfect partner starts here.</p>
+        </div>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Create Your Profile</h3>
+                <p>Sign up and complete your profile with personal details, preferences, and upload your biodata.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Verify Your Identity</h3>
+                <p>Complete video verification and ID proof submission for a trusted profile badge.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Discover Matches</h3>
+                <p>Browse AI-recommended profiles or use filters to find your ideal partner.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">04</div>
+                <h3>Connect & Chat</h3>
+                <p>Express interest and start meaningful conversations with consent-based chatting.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-content">
+            <h2>Ready to Find Your Soulmate?</h2>
+            <p>Join thousands of verified profiles and let our AI help you find your perfect match.</p>
+            <a href="signup.html" class="btn btn-primary btn-lg">Start Your Journey</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">&#9829;</span>
+                    <span class="logo-text">SoulMate</span>
+                </a>
+                <p>Connecting hearts with trust, technology, and tradition.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <a href="#features">Features</a>
+                    <a href="#about">How It Works</a>
+                    <a href="#">Success Stories</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Safety Tips</a>
+                    <a href="#">Contact Us</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SoulMate. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="static/js/script.js"></script>
+    <script src="static/js/main.js"></script>
+    <script src="static/js/api.js"></script>
+    <script src="static/js/index.js"></script>
+</body>
+</html>
