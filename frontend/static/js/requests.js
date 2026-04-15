@@ -10,11 +10,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
 let receivedRequests = [];
 let sentRequests = [];
-
 let activeTab = 'received';
 
 function initTabs() {
-    const tabBtns = document.querySelectorAll('.requests-tab-btn');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
     
     tabBtns.forEach(btn => {
         btn.addEventListener('click', function() {
@@ -23,6 +23,9 @@ function initTabs() {
             
             tabBtns.forEach(b => b.classList.remove('active'));
             this.classList.add('active');
+            tabContents.forEach(content => {
+                content.classList.toggle('active', content.id === tab);
+            });
             
             loadRequests();
         });
@@ -30,45 +33,44 @@ function initTabs() {
 }
 
 function loadRequests() {
-    const container = document.getElementById('requestsList');
-    if (!container) return;
-    
-    if (activeTab === 'received') {
-        loadReceived(container);
-    } else {
-        loadSent(container);
-    }
+    loadReceived();
+    loadSent();
 }
 
-async function loadReceived(container) {
+async function loadReceived() {
     try {
         const res = await Api.request('/requests/received/details');
         receivedRequests = res.requests || [];
-        renderReceivedRequests(container);
+        renderReceivedRequests();
         updateCounts();
     } catch (e) {
         showToast(e.message || 'Failed to load requests', 'error');
         receivedRequests = [];
-        renderReceivedRequests(container);
+        renderReceivedRequests();
         updateCounts();
     }
 }
 
-async function loadSent(container) {
+async function loadSent() {
     try {
         const res = await Api.request('/requests/sent/details');
         sentRequests = res.requests || [];
-        renderSentRequests(container);
+        renderSentRequests();
+        renderAcceptedRequests();
         updateCounts();
     } catch (e) {
         showToast(e.message || 'Failed to load requests', 'error');
         sentRequests = [];
-        renderSentRequests(container);
+        renderSentRequests();
+        renderAcceptedRequests();
         updateCounts();
     }
 }
 
-function renderReceivedRequests(container) {
+function renderReceivedRequests() {
+    const container = document.querySelector('#received .requests-list');
+    if (!container) return;
+
     if (receivedRequests.length === 0) {
         container.innerHTML = `
             <div class="no-requests">
@@ -111,7 +113,10 @@ function renderReceivedRequests(container) {
     `).join('');
 }
 
-function renderSentRequests(container) {
+function renderSentRequests() {
+    const container = document.querySelector('#sent .requests-list');
+    if (!container) return;
+
     if (sentRequests.length === 0) {
         container.innerHTML = `
             <div class="no-requests">
@@ -154,12 +159,50 @@ function renderSentRequests(container) {
     `).join('');
 }
 
+function renderAcceptedRequests() {
+    const container = document.querySelector('#accepted .requests-list');
+    if (!container) return;
+
+    const accepted = sentRequests.filter((req) => req.status === 'accepted');
+    if (accepted.length === 0) {
+        container.innerHTML = `
+            <div class="no-requests">
+                <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+                <h3>No accepted requests yet</h3>
+                <p>Your successful matches will appear here</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = accepted.map(req => `
+        <div class="request-card accepted" data-id="${req.id}">
+            <div class="request-user">
+                <img src="${req.user.profilePic || 'static/images/default-avatar.jpg'}" alt="${req.user.name}" class="request-avatar">
+                <div class="request-user-info">
+                    <h3 class="request-name">${req.user.name}</h3>
+                    <p class="request-details">${req.user.age ? req.user.age + ' yrs | ' : ''}${req.user.location || ''} | ${req.user.profession || ''}</p>
+                </div>
+            </div>
+            <div class="request-status">
+                <span class="status-badge status-accepted">Connected</span>
+            </div>
+            <div class="request-actions">
+                <button class="btn-chat" onclick="startChat('${req.user.userId}')">Chat</button>
+                <button class="btn-view-profile" onclick="viewProfile('${req.user.userId}')">View Profile</button>
+            </div>
+        </div>
+    `).join('');
+}
+
 function updateCounts() {
-    const receivedCount = document.getElementById('receivedCount');
-    const sentCount = document.getElementById('sentCount');
+    const receivedCount = document.querySelector('.tab-btn[data-tab="received"] .tab-count');
+    const sentCount = document.querySelector('.tab-btn[data-tab="sent"] .tab-count');
+    const acceptedCount = document.querySelector('.tab-btn[data-tab="accepted"] .tab-count');
     
     if (receivedCount) receivedCount.textContent = receivedRequests.length;
     if (sentCount) sentCount.textContent = sentRequests.length;
+    if (acceptedCount) acceptedCount.textContent = sentRequests.filter((req) => req.status === 'accepted').length;
 }
 
 async function acceptRequest(id) {
